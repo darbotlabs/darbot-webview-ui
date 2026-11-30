@@ -42,8 +42,11 @@ let isThemeListenerInitialized = false;
  * the design token.
  * @returns A FAST CSSDesignToken that emits a CSS custom property.
  */
-export function create<T>(name: string, vscodeThemeVar?: string) {
-	const designToken = DesignToken.create<T>(name);
+export function create<TToken extends T = any>(
+	name: string,
+	vscodeThemeVar?: string
+): CSSDesignToken<TToken> {
+	const designToken = DesignToken.create<TToken>(name) as CSSDesignToken<TToken>;
 
 	if (vscodeThemeVar) {
 		// If the fake vscode token is passed in, attach a unique ID to it so that it can
