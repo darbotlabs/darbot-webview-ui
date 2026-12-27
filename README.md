@@ -65,6 +65,11 @@ Finally, if you're ever unsure if your extension should use webviews or not, you
 
 We welcome contributions to this unofficial continuation of the VSCode Webview UI Toolkit! Please see [CONTRIBUTING.md](./CONTRIBUTING.md) for details.
 
+The production package build is `npm run build`. It uses the
+`@typescript/native` alias for the TypeScript 7 `tsc` executable, while
+Rollup and lint tooling that still consume the classic compiler API resolve
+`typescript` to `@typescript/typescript6`.
+
 ## Legal notices
 
 This project is an unofficial continuation of Microsoft's original VSCode Webview UI Toolkit, which was released under the MIT License. The original project can be found at https://github.com/microsoft/vscode-webview-ui-toolkit.
